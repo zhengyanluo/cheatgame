@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nim游戏 - 在线版</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💎 Nim游戏</h1>
+            <p class="subtitle">最后一个拿走石头的人获胜</p>
+        </header>
+
+        <main>
+            <!-- Setup Phase -->
+            <section id="setupPhase" class="phase-section active">
+                <div class="setup-card">
+                    <h2>游戏设置</h2>
+                    
+                    <div class="form-group">
+                        <label>谁先手？</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="hostFirst" value="true" checked>
+                                <span>Host先手</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="hostFirst" value="false">
+                                <span>Guest先手</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="betAmount">赌注数额：</label>
+                        <input type="number" id="betAmount" value="10" min="1" max="100">
+                        <span class="help-text">最多100积分</span>
+                    </div>
+
+                    <button id="startBtn" class="btn-primary">开始游戏</button>
+                </div>
+            </section>
+
+            <!-- Game Phase -->
+            <section id="gamePhase" class="phase-section">
+                <div class="game-container">
+                    <!-- Game Board -->
+                    <div class="game-board">
+                        <canvas id="gameCanvas" width="600" height="400"></canvas>
+                    </div>
+
+                    <!-- Game Info -->
+                    <div class="game-info">
+                        <div class="info-card">
+                            <h3>Current Player</h3>
+                            <p id="currentPlayer" class="player-name">Host</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>积分</h3>
+                            <div class="balances">
+                                <div>Host: <span id="hostBalance" class="balance">100</span></div>
+                                <div>Guest: <span id="guestBalance" class="balance">100</span></div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>XOR Value</h3>
+                            <p id="xorValue" class="xor-display">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="pileSelect">选择堆：</label>
+                            <select id="pileSelect">
+                                <option value="">-- 选择 --</option>
+                                <option value="0">A堆</option>
+                                <option value="1">B堆</option>
+                                <option value="2">C堆</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="stoneCount">移除个数：</label>
+                            <input type="number" id="stoneCount" min="1" max="15" value="1">
+                        </div>
+
+                        <button id="moveBtn" class="btn-primary" disabled>提交移动</button>
+                    </div>
+
+                    <!-- Message Display -->
+                    <div id="messageBox" class="message-box"></div>
+                </div>
+            </section>
+
+            <!-- End Phase -->
+            <section id="endPhase" class="phase-section">
+                <div class="end-card">
+                    <h2 id="endTitle">游戏结束</h2>
+                    <p id="endMessage" class="end-message">Congratulations!</p>
+                    <div class="final-balances">
+                        <h3>最终积分</h3>
+                        <div>Host: <span id="endHostBalance">100</span></div>
+                        <div>Guest: <span id="endGuestBalance">100</span></div>
+                    </div>
+                    <button id="restartBtn" class="btn-primary">再来一局</button>
+                    <button id="newGameBtn" class="btn-secondary">新游戏</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
